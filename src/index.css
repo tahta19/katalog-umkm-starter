@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-primary: #9a3412;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #ffede8;
+  --color-on-primary-container: #5f1600;
+
+  --color-secondary: #15803d;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #dcfce7;
+  --color-on-secondary-container: #14532d;
+
+  --color-badge-container: #fef3c7;
+  --color-on-badge-container: #92400e;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+
+  --color-background: #fdfbf7;
+  --color-on-background: #292524;
+  --color-surface: #fdfbf7;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f7f3ec;
+  --color-surface-container: #f1ebe1;
+  --color-surface-container-high: #eae2d6;
+  --color-on-surface: #292524;
+  --color-on-surface-variant: #78716c;
+
+  --color-outline: #a8a29e;
+  --color-outline-variant: #e7e5e4;
+  --color-scrim: #1c1917;
+
+  /* Fonts */
+  --font-headline: "Wix Madefor Display", sans-serif;
+  --font-title: "Wix Madefor Display", sans-serif;
+  --font-body: "Lato", sans-serif;
+  --font-label: "Lato", sans-serif;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 12px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 24px;
+  --spacing-page-margin: 16px;
+
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+}
+
+/* Custom utility to hide scrollbar on category chips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
