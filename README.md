@@ -1,23 +1,23 @@
 # 🍱 Katalog UMKM Starter — Dapur Rasa Catering
 
-Website katalog dan sistem pemesanan otomatis untuk bisnis catering yang terintegrasi langsung dengan **Google Sheets** (sebagai database & dashboard monitoring) serta **WhatsApp** untuk konfirmasi pesanan pelanggan.
+A catalog website and automated ordering system for a catering business, integrated directly with **Google Sheets** (as a database and monitoring dashboard) and **WhatsApp** for customer order confirmations.
 
 🔗 **Live Demo:** [katalog-umkm-starter.vercel.app](https://katalog-umkm-starter.vercel.app)
 
 ---
 
-## ✨ Fitur Utama
+## ✨ Key Features
 
-- **Katalog Menu Interaktif:** Menampilkan paket catering lengkap dengan harga, satuan, minimal order, dan filter kategori.
-- **Modal Form Pemesanan (`OrderModal.jsx`):**
-  - Pengatur jumlah (*quantity stepper*) yang mengikuti batas minimal order tiap paket.
-  - Kalkulasi estimasi total harga secara otomatis.
-  - Validasi form input (nama pemesan, tanggal & jam pengantaran, alamat lengkap, dan catatan opsional).
-  - Konfirmasi sukses di dalam modal sebelum diarahkan otomatis ke WhatsApp.
-  - Reset state otomatis sehingga pengguna dapat memesan berkali-kali tanpa perlu *refresh* halaman.
-- **Integrasi Google Sheets (Backend Serverless):** Setiap pesanan otomatis dikirim ke tab `Data_Masuk` melalui Google Apps Script (`Kode.gs`) dengan status awal `Pending` dan dropdown warna otomatis.
-- **Integrasi WhatsApp:** Setelah data tersimpan di Google Sheets, sistem otomatis membuka WhatsApp dengan format pesan pesanan yang sudah rapi.
-- **Monitoring Dashboard & Pengaturan:** Dilengkapi tab `Dashboard` (rekap jumlah pesanan per status & total omzet) dan `Pengaturan` (referensi daftar status).
+- **Interactive Menu Catalog:** Displays catering packages complete with prices, units, minimum order limits, and category filters.
+- **Order Form Modal (`OrderModal.jsx`):**
+  - Quantity stepper that enforces the minimum order requirement for each package.
+  - Automatic estimated total price calculation.
+  - Form input validation (customer name, delivery date & time, full address, and optional notes).
+  - In-modal success confirmation before automatically redirecting to WhatsApp.
+  - Automatic state reset so users can place multiple consecutive orders without refreshing the page.
+- **Google Sheets Integration (Serverless Backend):** Every order is automatically sent to the `Data_Masuk` tab via Google Apps Script (`Kode.gs`) with an initial `Pending` status and an automatic color-coded dropdown.
+- **WhatsApp Integration:** After saving the order to Google Sheets, the system automatically opens WhatsApp with a cleanly formatted order message.
+- **Monitoring Dashboard & Settings:** Includes a `Dashboard` tab (automatic summary of order counts per status and total revenue) and a `Pengaturan` tab (status reference list).
 
 ---
 
@@ -30,22 +30,22 @@ Website katalog dan sistem pemesanan otomatis untuk bisnis catering yang terinte
 
 ---
 
-## 📂 Struktur Google Sheets
+## 📂 Google Sheets Structure
 
-Buat 1 file Google Spreadsheet dengan 3 tab utama berikut:
+Create a Google Spreadsheet with the following 3 main tabs:
 
-1. **`Data_Masuk`** (Header di baris 1, kolom `A1:I1`):
+1. **`Data_Masuk`** (Headers in row 1, columns `A1:I1`):
    `Timestamp` | `Nama Pemesan` | `Paket` | `Qty` | `Total` | `Jadwal Antar` | `Alamat` | `Catatan` | `Status`
 2. **`Dashboard`**:
-   Berisi ringkasan otomatis jumlah pesanan (`Total`, `Pending`, `Diproses`, `Approved`, `Selesai`, `Dibatalkan`) serta kalkulasi `Total Omzet` dan `Omzet Selesai` menggunakan rumus `COUNTIF`, `COUNTA`, dan `ARRAYFORMULA`.
+   Contains automatic summaries of order counts (`Total`, `Pending`, `Diproses`, `Approved`, `Selesai`, `Dibatalkan`) as well as `Total Omzet` and `Omzet Selesai` calculations using `COUNTIF`, `COUNTA`, and `ARRAYFORMULA`.
 3. **`Pengaturan`**:
-   Menyimpan daftar referensi status (`Pending`, `Diproses`, `Approved`, `Selesai`, `Dibatalkan`) untuk sinkronisasi dropdown pada kolom `Status`.
+   Stores the reference list of statuses (`Pending`, `Diproses`, `Approved`, `Selesai`, `Dibatalkan`) to keep the `Status` column dropdown in sync.
 
 ---
 
-## 🚀 Cara Menjalankan Secara Lokal
+## 🚀 Getting Started Locally
 
-1. **Clone repositori:**
+1. **Clone the repository:**
    ```bash
    git clone [https://github.com/tahta19/katalog-umkm-starter.git](https://github.com/tahta19/katalog-umkm-starter.git)
    cd katalog-umkm-starter
@@ -53,37 +53,37 @@ Install dependencies:
 
 Bash
 npm install
-Jalankan server development:
+Run the development server:
 
 Bash
 npm run dev
-Build untuk produksi:
+Build for production:
 
 Bash
 npm run build
-⚙️ Konfigurasi Google Apps Script
-Buka Google Spreadsheet Anda, lalu masuk ke Ekstensi → Apps Script.
+⚙️ Google Apps Script Configuration
+Open your Google Spreadsheet and navigate to Extensions → Apps Script.
 
-Salin kode Kode.gs yang menangani fungsi doGet() dan doPost(e) untuk menyimpan data ke tab Data_Masuk (mulai baris 2 agar tidak menimpa header) sekaligus menyalin data validation dropdown dari sel I2.
+Paste the Kode.gs script that handles doGet() and doPost(e) to append incoming orders to the Data_Masuk tab (starting from row 2 to avoid overwriting headers) and copy the dropdown data validation from cell I2.
 
-Klik Terapkan → Penerapan baru → Aplikasi Web:
+Click Deploy → New deployment → Web app:
 
-Jalankan sebagai: Saya (akun pemilik)
+Execute as: Me (owner account)
 
-Yang memiliki akses: Siapa saja
+Who has access: Anyone
 
-Salin URL Web App (/exec) yang dihasilkan, lalu tempelkan ke variabel GAS_WEBAPP_URL di dalam file src/components/OrderModal.jsx.
+Copy the generated Web App URL (/exec) and paste it into the GAS_WEBAPP_URL variable inside src/components/OrderModal.jsx.
 
-Setiap kali memperbarui Kode.gs, pastikan untuk melakukan deployment ulang via Terapkan → Kelola penerapan → Edit → Versi baru → Terapkan.
+Whenever you update Kode.gs, make sure to redeploy via Deploy → Manage deployments → Edit → Version: New version → Deploy.
 
-👤 Pembuat
+👤 Author
 Tahta Karisma
 
 GitHub: @tahta19
 
 
-Setelah disimpan ke file `README.md`, tinggal jalankan:
+Once you save it to `README.md`, just push the update:
 ```bash
 git add README.md
-git commit -m "docs: add README.md"
-git push2
+git commit -m "docs: update README.md to English"
+git push
